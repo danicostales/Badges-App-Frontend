@@ -136,6 +136,108 @@ window.addEventListener("resize", () => {
   }, 120);
 });
 
+function eventCard(eventData) {
+  const card = document.createElement("article");
+  card.className = "conference-card";
+
+  const title = document.createElement("h3");
+  title.textContent = eventData.name;
+
+  const button = document.createElement("button");
+  button.className = "conference-enter-btn";
+  button.type = "button";
+  button.textContent = "Ver progreso";
+
+  card.appendChild(title);
+  card.appendChild(button);
+
+  button.addEventListener("click", async () => {
+    const token = getToken();
+    if (!token) {
+      redirectToLogin("profile.html");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Entrando...";
+
+    try {
+      const res = await fetch(`${API}/conference/events/${eventData.slug}/opt-in`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        if (isAuthErrorStatus(res.status)) {
+          redirectToLogin("profile.html");
+          return;
+        }
+        throw new Error(data.error || "No se pudo entrar al evento.");
+      }
+
+      sessionStorage.setItem("activeConferenceSlug", eventData.slug);
+      sessionStorage.setItem(`conferenceAccess:${eventData.slug}`, JSON.stringify(data.access || {}));
+      location.href = `event-progress.html?event=${encodeURIComponent(eventData.slug)}`;
+    } catch (error) {
+      button.disabled = false;
+      button.textContent = "Ver progreso";
+      const statusEl = document.getElementById("conference-status");
+      statusEl.hidden = false;
+      statusEl.textContent = error instanceof Error ? error.message : ERR_NETWORK;
+    }
+  });
+
+  return card;
+}
+
+async function loadConferencePortal() {
+  const token = getToken();
+  const statusEl = document.getElementById("conference-status");
+  const eventsEl = document.getElementById("conference-events");
+
+  if (!token) {
+    return;
+  }
+
+  try {
+    const res = await fetch(`${API}/conference/events/active`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      if (isAuthErrorStatus(res.status)) {
+        redirectToLogin("profile.html");
+        return;
+      }
+      statusEl.hidden = false;
+      statusEl.textContent = data.error || "No se pudieron cargar las conferencias activas.";
+      return;
+    }
+
+    const events = data.events || [];
+    const sectionEl = document.querySelector(".conference-portal");
+
+    if (!events.length) {
+      if (sectionEl) sectionEl.hidden = true;
+      return;
+    }
+
+    if (sectionEl) sectionEl.hidden = false;
+    statusEl.hidden = true;
+    eventsEl.innerHTML = "";
+    events.forEach((eventData) => {
+      eventsEl.appendChild(eventCard(eventData));
+    });
+  } catch {
+    statusEl.hidden = false;
+    statusEl.textContent = ERR_NETWORK;
+  }
+}
+
 const logoutLink = document.getElementById("logout-link");
 if (logoutLink) {
   logoutLink.addEventListener("click", () => {
@@ -144,3 +246,4 @@ if (logoutLink) {
 }
 
 loadBadges();
+loadConferencePortal();

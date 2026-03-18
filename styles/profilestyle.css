@@ -41,11 +41,101 @@ body {
     color: var(--text);
 }
 
+.header-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.header-link {
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.header-link:hover {
+    border-color: var(--accent);
+    background: rgba(34, 118, 210, 0.16);
+}
+
 /* ── Main ─────────────────────────────────── */
 main {
     width: 100%;
     max-width: 1100px;
     padding: 40px 20px 60px;
+}
+
+.conference-portal {
+    margin: 0 auto 28px;
+    max-width: 980px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    background: rgba(14, 23, 37, 0.72);
+    padding: 18px 18px 16px;
+}
+
+.conference-portal-header h2 {
+    color: var(--text);
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+}
+
+.conference-portal-header p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.conference-events {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+}
+
+.conference-card {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.conference-card h3 {
+    color: var(--text);
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.conference-card p {
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    margin-bottom: 4px;
+}
+
+.conference-enter-btn {
+    margin-top: 8px;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(34, 118, 210, 0.2);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.conference-enter-btn:hover {
+    background: rgba(34, 118, 210, 0.35);
+}
+
+.conference-enter-btn:disabled {
+    opacity: 0.75;
+    cursor: default;
 }
 
 /* ── Status message ───────────────────────── */

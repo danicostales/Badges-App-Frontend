@@ -14,8 +14,19 @@
 <body>
     <header class="page-header">
         <h1>Medallas adquiridas</h1>
+        <div class="header-actions">
+            <a class="header-link" href="login.html" id="logout-link">Cerrar sesión</a>
+        </div>
     </header>
     <main>
+        <section class="conference-portal" aria-labelledby="conference-portal-title" hidden>
+            <div class="conference-portal-header">
+                <h2 id="conference-portal-title">Conferencias activas</h2>
+            </div>
+            <p id="conference-status" class="status-message" hidden></p>
+            <div id="conference-events" class="conference-events" aria-live="polite"></div>
+        </section>
+
         <p id="badges-status" class="status-message" role="status" hidden></p>
         <section class="hexagon-gallery" id="hexGallery" aria-label="Badge gallery"></section>
     </main>

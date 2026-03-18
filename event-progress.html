@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progreso de conferencia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="./styles/conference/eventstyle.css">
+    <script src="scripts/app.js" defer></script>
+    <script src="scripts/conference/event-progress.js" defer></script>
+</head>
+<body>
+    <main class="event-shell">
+        <section class="event-card event-card-wide">
+            <h1 id="event-title">Progreso del evento</h1>
+            <div class="metrics-grid">
+                <article class="metric">
+                    <p>Obligatorios</p>
+                    <strong id="required-metric">-</strong>
+                </article>
+                <article class="metric">
+                    <p>Opcionales</p>
+                    <strong id="optional-metric">-</strong>
+                </article>
+                <article class="metric">
+                    <p>Participaciones</p>
+                    <strong id="entries-metric">-</strong>
+                </article>
+                <article class="metric" id="status-metric-card">
+                    <p>Estado</p>
+                    <strong id="status-metric">-</strong>
+                </article>
+            </div>
+            <div class="progress-track" id="req-progress-track" hidden>
+                <div class="progress-fill" id="req-progress-fill"></div>
+            </div>
+            <p id="progress-status" class="status-message" hidden></p>
+            <p class="stands-section-header" id="stands-header" hidden>Stands</p>
+            <ul id="stands-list" class="stands-list" aria-label="Stands del evento"></ul>
+            <div class="actions-row">
+                <a class="action-link" id="go-stand-panel" href="#" hidden>Panel de stand</a>
+                <a class="action-link" id="go-admin-panel" href="#" hidden>Panel de administracion</a>
+                <a class="action-link" href="profile.html">Volver al perfil</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
