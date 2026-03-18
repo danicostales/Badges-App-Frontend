@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administracion de conferencia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="./styles/conference/eventstyle.css">
+    <script src="scripts/app.js" defer></script>
+    <script src="scripts/conference/conference-admin.js" defer></script>
+</head>
+<body>
+    <main class="event-shell">
+        <section class="event-card event-card-wide event-card-admin">
+            <h1>Administracion de conferencia</h1>
+            <p id="admin-page-status" class="status-message" hidden></p>
+
+            <div class="metrics-grid" id="admin-metrics"></div>
+
+            <div class="admin-layout">
+                <section class="admin-panel">
+                    <h2>Alta de personal de stand</h2>
+                    <p class="status-message">Asigna un usuario ya registrado a un stand concreto mediante su correo.</p>
+                    <form id="staff-create-form" class="admin-form-grid">
+                        <input id="staff-email" type="email" placeholder="Correo del staff" required>
+                        <select id="staff-stand" required></select>
+                        <button class="submit-btn" type="submit">Vincular staff al stand</button>
+                    </form>
+                    <p id="staff-create-status" class="status-message" hidden></p>
+                </section>
+
+                <section class="admin-panel">
+                    <h2>Promover administrador</h2>
+                    <p class="status-message">Promueve por correo a un usuario que ya exista en la plataforma.</p>
+                    <form id="admin-create-form" class="admin-form-grid">
+                        <input id="admin-email" type="email" placeholder="Correo del admin" required>
+                        <button class="submit-btn" type="submit">Promover admin</button>
+                    </form>
+                    <p id="admin-create-status" class="status-message" hidden></p>
+                </section>
+
+                <section class="admin-panel">
+                    <h2>Cuentas activas</h2>
+                    <ul id="staff-list" class="admin-list"></ul>
+                </section>
+            </div>
+
+            <div class="admin-layout">
+                <section class="admin-panel">
+                    <h2>Gestion de personal por stand</h2>
+                    <ul id="stands-list" class="admin-list"></ul>
+                </section>
+
+                <section class="admin-panel">
+                    <h2>Participaciones del sorteo</h2>
+                    <div class="raffle-controls">
+                        <button id="pick-winner-btn" class="submit-btn" type="button">Elegir ganador</button>
+                    </div>
+                    <div class="raffle-export-actions">
+                        <button id="export-entries-btn" class="ghost-btn" type="button">Exportar participantes y pesos</button>
+                    </div>
+                    <p id="export-status" class="status-message" hidden></p>
+                    <p id="winner-status" class="status-message" hidden></p>
+                    <article id="winner-result" class="winner-card" hidden>
+                        <p class="winner-label">Ganador actual</p>
+                        <h3 id="winner-name"></h3>
+                        <p id="winner-meta" class="admin-subtext"></p>
+                    </article>
+                    <table class="entries-table">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Obligatorios</th>
+                                <th>Opcionales</th>
+                                <th>Participaciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="entries-body"></tbody>
+                    </table>
+                </section>
+            </div>
+
+            <div class="actions-row">
+                <a class="action-link" id="admin-stand-link" href="stand-admin.html" hidden>Panel de stand</a>
+                <a class="action-link" id="admin-progress-link" href="event-progress.html">Ver progreso</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

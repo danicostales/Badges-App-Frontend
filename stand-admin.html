@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de stand</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="./styles/conference/eventstyle.css">
+    <script src="scripts/app.js" defer></script>
+    <script src="scripts/conference/stand-admin.js" defer></script>
+</head>
+<body>
+    <main class="event-shell">
+        <section class="event-card event-card-wide">
+            <header class="panel-header">
+                <h1>Panel de stand</h1>
+                <p id="admin-status" class="status-message" hidden></p>
+            </header>
+
+            <section id="stand-session" class="stand-session" hidden>
+                <header class="session-header">
+                    <div class="session-info">
+                        <p class="session-label">Stand activo</p>
+                        <h2 id="session-stand-name">Stand</h2>
+                        <p id="session-stand-meta" class="session-meta"></p>
+                        <label for="stand-selector" class="session-label">Cambiar de stand</label>
+                        <select id="stand-selector"></select>
+                    </div>
+                    <div class="session-actions">
+                        <button id="fullscreen-link" class="ghost-btn" type="button">Vista fullscreen</button>
+                        <button id="manual-refresh-btn" class="ghost-btn" type="button">Regenerar ahora</button>
+                        <button id="logout-btn" class="ghost-btn ghost-btn-danger" type="button">Cerrar sesion</button>
+                    </div>
+                </header>
+
+                <div id="qr-output" class="qr-output" hidden>
+                    <img id="qr-image" alt="QR del stand" />
+                    <p id="countdown-row"><strong>Caduca en:</strong> <span id="countdown">--</span></p>
+                    <p id="claim-url-row"><strong>URL de claim:</strong> <a id="claim-url" target="_blank" rel="noopener noreferrer"></a></p>
+                    <p id="rotation-status" class="rotation-status" aria-live="polite"></p>
+                </div>
+            </section>
+
+            <nav class="actions-row" aria-label="Accesos relacionados">
+                <a class="action-link" id="stand-admin-link" href="conference-admin.html">Administracion de conferencia</a>
+                <a class="action-link" id="stand-progress-link" href="event-progress.html">Ver progreso</a>
+            </nav>
+        </section>
+    </main>
+</body>
+</html>
