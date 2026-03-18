@@ -25,6 +25,20 @@ document.getElementById("forgot-link").addEventListener("click", async (e) => {
   }
 });
 
+const redirect = new URLSearchParams(window.location.search).get("redirect");
+const safeRedirect =
+  redirect &&
+  !redirect.startsWith("http://") &&
+  !redirect.startsWith("https://") &&
+  !redirect.startsWith("//")
+    ? redirect
+    : null;
+
+const registerLink = document.querySelector('.form-footer a[href="register.html"]');
+if (registerLink && safeRedirect) {
+  registerLink.href = `register.html?redirect=${encodeURIComponent(safeRedirect)}`;
+}
+
 document.getElementById("login-form").addEventListener("submit", (e) => {
   e.preventDefault();
   postForm(
@@ -35,7 +49,13 @@ document.getElementById("login-form").addEventListener("submit", (e) => {
     },
     document.getElementById("login-error"),
     (data) => {
-      saveToken(data.token);
+      saveAuth(data);
+
+      if (safeRedirect) {
+        location.href = safeRedirect;
+        return;
+      }
+
       location.href = "profile.html";
     }
   );
