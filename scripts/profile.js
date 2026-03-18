@@ -86,7 +86,7 @@ function renderHoneycombBadges() {
 async function loadBadges() {
   const token = getToken();
   if (!token) {
-    location.href = "login.html";
+    redirectToLogin("profile.html");
     return;
   }
 
@@ -98,6 +98,10 @@ async function loadBadges() {
     });
 
     if (!res.ok) {
+      if (isAuthErrorStatus(res.status)) {
+        redirectToLogin("profile.html");
+        return;
+      }
       statusEl.textContent = "No se pudieron cargar las medallas. Por favor, inicia sesión de nuevo.";
       statusEl.hidden = false;
       return;
@@ -132,5 +136,11 @@ window.addEventListener("resize", () => {
   }, 120);
 });
 
+const logoutLink = document.getElementById("logout-link");
+if (logoutLink) {
+  logoutLink.addEventListener("click", () => {
+    localStorage.removeItem("token");
+  });
+}
 
 loadBadges();
